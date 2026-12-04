@@ -35,4 +35,4 @@ export const socials = [
   { name: "YouTube", handle: "@codertechlead", href: "https://www.youtube.com/@codertechlead" },
 ] as const;
 
-export const SITE_URL = "https://codertechlead.lovable.app";
+export const SITE_URL = "https://ramonfullstack-portifolio.vercel.app";
