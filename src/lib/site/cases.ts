@@ -246,6 +246,55 @@ export const cases: Case[] = [
 
   // ——— Built products ———
   {
+    slug: "go-resilient-gateway",
+    title: "Go Resilient Gateway",
+    group: "products",
+    status: "live",
+    domains: ["distributed", "reliability", "architecture"],
+    stack: ["Go", "Docker", "Prometheus"],
+    live: "https://go-resilient-gateway.vercel.app",
+    repo: `${GH}/go-resilient-gateway`,
+    featured: true,
+    summary: {
+      pt: "Gateway HTTP em Go, só com a biblioteca padrão: retries com backoff exponencial e full jitter, circuit breaker, chaves de idempotência, rate limit e métricas Prometheus. Demo ao vivo.",
+      en: "HTTP gateway in Go, standard library only: retries with exponential backoff and full jitter, a circuit breaker, idempotency keys, rate limiting and Prometheus metrics. Live demo.",
+      es: "Gateway HTTP en Go, solo con la biblioteca estándar: reintentos con backoff exponencial y full jitter, circuit breaker, claves de idempotencia, rate limit y métricas Prometheus. Demo en vivo.",
+    },
+    context: {
+      pt: "Projeto autoral, código aberto (MIT), com testes que rodam com o race detector, CI no GitHub Actions e imagem Docker distroless.",
+      en: "Original open-source project (MIT), with tests run under the race detector, CI on GitHub Actions and a distroless Docker image.",
+      es: "Proyecto propio de código abierto (MIT), con tests ejecutados con el race detector, CI en GitHub Actions e imagen Docker distroless.",
+    },
+    challenge: {
+      pt: "Um upstream instável derruba quem depende dele: retries sem critério duplicam pagamentos, retries sincronizados sobrecarregam o serviço que está se recuperando e chamadas que ficam penduradas esgotam conexões.",
+      en: "A flaky upstream takes its callers down with it: careless retries duplicate payments, synchronized retries overload a recovering service, and hanging calls exhaust connections.",
+      es: "Un upstream inestable arrastra a quien depende de él: reintentos sin criterio duplican pagos, reintentos sincronizados sobrecargan al servicio que se recupera y las llamadas colgadas agotan conexiones.",
+    },
+    approach: {
+      pt: "Só repete o que é seguro (métodos idempotentes ou POST com Idempotency-Key), espera com full jitter, abre o circuito após falhas consecutivas e responde 503 na hora, e guarda a primeira resposta de cada chave para reenviar a mesma resposta sem repetir o efeito. A demo roda cenários reais pelo mesmo código do gateway, numa função Go na Vercel, com relógio virtual e resultados reproduzíveis.",
+      en: "It only retries what is safe (idempotent methods, or POST with an Idempotency-Key), waits with full jitter, opens the circuit after consecutive failures and answers 503 at once, and stores the first response for each key so a retry gets the same answer without repeating the effect. The demo runs real scenarios through the same gateway code, in a Go function on Vercel, on a virtual clock with reproducible results.",
+      es: "Solo reintenta lo que es seguro (métodos idempotentes o POST con Idempotency-Key), espera con full jitter, abre el circuito tras fallos consecutivos y responde 503 de inmediato, y guarda la primera respuesta de cada clave para que un reintento reciba la misma respuesta sin repetir el efecto. La demo ejecuta escenarios reales con el mismo código del gateway, en una función Go en Vercel, con reloj virtual y resultados reproducibles.",
+    },
+    flow: ["Request ID", "Rate limit", "Idempotency", "Circuit breaker", "Retry + jitter", "Upstream"],
+    tradeoffs: [
+      {
+        pt: "Bodies ficam em memória (com limite) para permitir replay no retry; em troca, não serve para streaming.",
+        en: "Bodies are buffered (with a limit) so requests can be replayed on retry; the price is no streaming.",
+        es: "Los bodies se guardan en memoria (con límite) para permitir el replay en el reintento; a cambio, no sirve para streaming.",
+      },
+      {
+        pt: "Store de idempotência e rate limit em memória atendem uma instância; várias réplicas pediriam um store compartilhado, como Redis.",
+        en: "The in-memory idempotency store and rate limiter fit one instance; several replicas would need a shared store such as Redis.",
+        es: "El store de idempotencia y el rate limit en memoria sirven para una instancia; varias réplicas necesitarían un store compartido, como Redis.",
+      },
+    ],
+    caveat: {
+      pt: "Projeto de portfólio, não usado em produção por empresa. A demo na Vercel roda cenários roteirizados com upstream simulado; o binário do gateway roda via Docker ou go run.",
+      en: "Portfolio project, not used in production by a company. The Vercel demo runs scripted scenarios against a simulated upstream; the gateway binary runs with Docker or go run.",
+      es: "Proyecto de portafolio, no usado en producción por una empresa. La demo en Vercel ejecuta escenarios guionizados contra un upstream simulado; el binario del gateway corre con Docker o go run.",
+    },
+  },
+  {
     slug: "ramontraining",
     title: "RamonTraining",
     group: "products",
