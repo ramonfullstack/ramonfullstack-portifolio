@@ -12,6 +12,7 @@ import {
   socials,
   whatsappHref,
 } from "@/lib/site/contact";
+import { certCopy } from "@/lib/site/certifications";
 import { copy } from "@/lib/site/copy";
 import { cn } from "@/lib/utils";
 
@@ -66,6 +67,9 @@ export function SiteHeader() {
       <a href={QA_PRODUCTION_LAB_URL} {...external} className={linkClass} onClick={close}>
         {copy[lang].nav.qa}
       </a>
+      <Link to="/" hash="certifications" className={linkClass} onClick={close}>
+        {certCopy[lang].nav}
+      </Link>
       <Link to="/" hash="contato" className={linkClass} onClick={close}>
         {t.nav.contact}
       </Link>

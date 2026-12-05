@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import photo from "@/assets/ramon.jpg";
 import { CaseRow, Eyebrow, SectionHead, textLink } from "@/components/site/Editorial";
+import { CertificationsSection } from "@/components/site/Certifications";
 import { QaLabRow } from "@/components/site/QaLab";
 import { SiteFooter, SiteHeader, WhatsAppButton, external } from "@/components/site/SiteChrome";
 import { messages } from "@/lib/i18n/messages";
@@ -193,10 +194,13 @@ function Index() {
           </div>
         </section>
 
+        {/* Cloud certifications roadmap — every item is "in preparation" until verifiable */}
+        <CertificationsSection n="07" wrap={wrap} />
+
         {/* Contact */}
         <section id="contato" className="scroll-mt-20 border-t border-border">
           <div className={`${wrap} py-24 sm:py-32`}>
-            <Eyebrow n="07">{t.contact.label}</Eyebrow>
+            <Eyebrow n="08">{t.contact.label}</Eyebrow>
             <h2 className="mt-8 max-w-5xl text-balance font-display text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-8xl">{t.contact.title}</h2>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.contact.lead}</p>
             <div className="mt-14 grid gap-10 border-t border-border pt-10 md:grid-cols-3">
