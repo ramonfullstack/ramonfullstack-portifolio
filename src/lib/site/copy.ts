@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/i18n";
 import type { Domain, Group, Status } from "./cases";
+import { siteContent } from "./site-content";
 
 type Copy = {
   meta: { workTitle: string; workDesc: string; caseFallback: string; caseNotFound: string };
@@ -381,4 +382,28 @@ const es: Copy = {
   },
 };
 
-export const copy: Record<Lang, Copy> = { pt, en, es };
+function applyEditable(lang: Lang, base: Copy): Copy {
+  const hero = siteContent.hero[lang];
+  const availability = siteContent.availability[lang];
+  return {
+    ...base,
+    hero: { ...base.hero, role: hero.role, lead: hero.lead },
+    focus: {
+      ...base.focus,
+      items: siteContent.areas[lang].map((item) => [item.name, item.detail] as [string, string]),
+    },
+    remote: {
+      ...base.remote,
+      title: availability.title,
+      lead: availability.lead,
+      points: availability.points,
+    },
+  };
+}
+
+/** Hero, focus areas and availability text come from content/site.json. */
+export const copy: Record<Lang, Copy> = {
+  pt: applyEditable("pt", pt),
+  en: applyEditable("en", en),
+  es: applyEditable("es", es),
+};

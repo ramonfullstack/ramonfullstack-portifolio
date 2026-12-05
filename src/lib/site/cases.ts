@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/i18n";
 import { QA_PRODUCTION_LAB_URL } from "@/lib/site/contact";
+import { siteContent, type Highlight } from "@/lib/site/site-content";
 
 type L = Record<Lang, string>;
 
@@ -35,7 +36,7 @@ export type Case = {
 
 const GH = "https://github.com/ramonfullstack";
 
-export const cases: Case[] = [
+const baseCases: Case[] = [
   // ——— Professional experience ———
   {
     slug: "dgt-rag-mcp",
@@ -84,36 +85,6 @@ export const cases: Case[] = [
         es: "RAG reduce la alucinación en preguntas documentales; los datos estructurados no deben pasar por embeddings.",
       },
     ],
-  },
-  {
-    slug: "exxonmobil-pantheon",
-    title: "Houston operation support",
-    org: "Pantheon · ExxonMobil",
-    group: "professional",
-    status: "experience",
-    domains: ["data", "integration"],
-    stack: [],
-    featured: true,
-    summary: {
-      pt: "Apoio remoto, a partir do Brasil, à operação de Houston. Contratado como Data Scientist e hoje atuando como Full Stack Developer.",
-      en: "Remote support, from Brazil, for the Houston operation. Hired as a Data Scientist and now working as a Full Stack Developer.",
-      es: "Soporte remoto, desde Brasil, a la operación de Houston. Contratado como Data Scientist y hoy trabajando como Full Stack Developer.",
-    },
-    context: {
-      pt: "Atuação via Pantheon para a ExxonMobil, em time distribuído entre Brasil e Estados Unidos.",
-      en: "Engagement through Pantheon for ExxonMobil, in a team distributed between Brazil and the United States.",
-      es: "Trabajo a través de Pantheon para ExxonMobil, en un equipo distribuido entre Brasil y Estados Unidos.",
-    },
-    role: {
-      pt: "Data Scientist → Full Stack Developer. Participou de um hackathon interno de duas semanas durante um período sem alocação.",
-      en: "Data Scientist → Full Stack Developer. Took part in a two-week internal hackathon during a period between assignments.",
-      es: "Data Scientist → Full Stack Developer. Participó en un hackathon interno de dos semanas durante un periodo sin asignación.",
-    },
-    caveat: {
-      pt: "Produto, stack e resultados do hackathon não são divulgados aqui.",
-      en: "The hackathon's product, stack and results are not disclosed here.",
-      es: "El producto, el stack y los resultados del hackathon no se divulgan aquí.",
-    },
   },
   {
     slug: "magalu-sre",
@@ -583,6 +554,37 @@ export const cases: Case[] = [
     },
   },
 ];
+
+function applyHighlight(item: Case, highlight: Highlight | undefined): Case {
+  if (!highlight) return item;
+  const next: Case = {
+    ...item,
+    featured: true,
+    title: highlight.title,
+    summary: { pt: highlight.summary.pt, en: highlight.summary.en, es: highlight.summary.es },
+  };
+  if (highlight.org) {
+    next.org = highlight.org;
+    return next;
+  }
+  if (!item.org) return next;
+  const { org: _org, ...rest } = next;
+  return { ...rest, featured: true };
+}
+
+const highlightBySlug = new Map(siteContent.highlights.map((item) => [item.slug, item]));
+
+export const cases: Case[] = baseCases.map((item) => applyHighlight(item, highlightBySlug.get(item.slug)));
+
+export function highlightedCases(list: Case[] = cases): Case[] {
+  const bySlug = new Map(list.map((item) => [item.slug, item]));
+  const selected: Case[] = [];
+  for (const highlight of siteContent.highlights) {
+    const item = bySlug.get(highlight.slug);
+    if (item) selected.push(item);
+  }
+  return selected;
+}
 
 export const GROUPS: Group[] = ["professional", "products", "labs", "concepts"];
 export const DOMAINS: Domain[] = ["ai", "distributed", "data", "integration", "reliability", "fintech", "saas", "commerce", "architecture"];

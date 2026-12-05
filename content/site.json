@@ -1,0 +1,295 @@
+{
+  "hero": {
+    "pt": {
+      "role": "Senior Software Engineer — Backend & Full Stack — Technical Leadership",
+      "lead": "Engenharia de sistemas distribuídos, integrações, cloud, dados e AI engineering. Atuação internacional e 100% remota, do desenho da arquitetura à entrega em produção."
+    },
+    "en": {
+      "role": "Senior Software Engineer — Backend & Full Stack — Technical Leadership",
+      "lead": "I engineer distributed systems, integrations, cloud platforms, data and AI. Working internationally and fully remote, from architecture design to production delivery."
+    },
+    "es": {
+      "role": "Senior Software Engineer — Backend & Full Stack — Technical Leadership",
+      "lead": "Ingeniería de sistemas distribuidos, integraciones, cloud, datos e IA. Trabajo internacional y 100% remoto, desde el diseño de la arquitectura hasta la entrega en producción."
+    }
+  },
+  "areas": {
+    "pt": [
+      {
+        "name": "Arquitetura",
+        "detail": "Fronteiras, contratos e evolução de sistemas."
+      },
+      {
+        "name": "Sistemas distribuídos",
+        "detail": "Microsserviços, eventos e consistência."
+      },
+      {
+        "name": "Integrações",
+        "detail": "APIs, plataformas e sistemas corporativos."
+      },
+      {
+        "name": "Cloud",
+        "detail": "Ambientes cloud-native e multi-cloud."
+      },
+      {
+        "name": "Dados",
+        "detail": "Pipelines, ETL e processamento."
+      },
+      {
+        "name": "AI engineering",
+        "detail": "RAG, MCP, agentes e LLMOps."
+      }
+    ],
+    "en": [
+      {
+        "name": "Architecture",
+        "detail": "Boundaries, contracts and system evolution."
+      },
+      {
+        "name": "Distributed systems",
+        "detail": "Microservices, events and consistency."
+      },
+      {
+        "name": "Integrations",
+        "detail": "APIs, platforms and enterprise systems."
+      },
+      {
+        "name": "Cloud",
+        "detail": "Cloud-native and multi-cloud environments."
+      },
+      {
+        "name": "Data",
+        "detail": "Pipelines, ETL and processing."
+      },
+      {
+        "name": "AI engineering",
+        "detail": "RAG, MCP, agents and LLMOps."
+      }
+    ],
+    "es": [
+      {
+        "name": "Arquitectura",
+        "detail": "Fronteras, contratos y evolución de sistemas."
+      },
+      {
+        "name": "Sistemas distribuidos",
+        "detail": "Microservicios, eventos y consistencia."
+      },
+      {
+        "name": "Integraciones",
+        "detail": "APIs, plataformas y sistemas corporativos."
+      },
+      {
+        "name": "Cloud",
+        "detail": "Entornos cloud-native y multi-cloud."
+      },
+      {
+        "name": "Datos",
+        "detail": "Pipelines, ETL y procesamiento."
+      },
+      {
+        "name": "AI engineering",
+        "detail": "RAG, MCP, agentes y LLMOps."
+      }
+    ]
+  },
+  "availability": {
+    "pt": {
+      "title": "Aberto a oportunidades 100% remotas.",
+      "lead": "Para recrutadores e times internacionais: trabalho remoto a partir do Brasil, com experiência em equipes distribuídas entre fusos.",
+      "points": [
+        "Senior · Staff · Lead",
+        "Backend & Full Stack",
+        "PT · EN · ES"
+      ]
+    },
+    "en": {
+      "title": "Open to fully remote opportunities.",
+      "lead": "For international recruiters and teams: working remotely from Brazil, experienced in teams distributed across time zones.",
+      "points": [
+        "Senior · Staff · Lead",
+        "Backend & Full Stack",
+        "EN · PT · ES"
+      ]
+    },
+    "es": {
+      "title": "Abierto a oportunidades 100% remotas.",
+      "lead": "Para reclutadores y equipos internacionales: trabajo en remoto desde Brasil, con experiencia en equipos distribuidos entre husos horarios.",
+      "points": [
+        "Senior · Staff · Lead",
+        "Backend & Full Stack",
+        "ES · EN · PT"
+      ]
+    }
+  },
+  "stack": [
+    "Go",
+    ".NET / C#",
+    "Python",
+    "Node.js",
+    "TypeScript",
+    "React",
+    "Snowflake",
+    "Clean Architecture",
+    "CQRS",
+    "ETL",
+    "AI"
+  ],
+  "contact": {
+    "linkedin": "https://www.linkedin.com/",
+    "github": "https://github.com/ramonfullstack",
+    "email": "ramonss.bque@gmail.com",
+    "whatsappNumber": "5563981526117",
+    "whatsappDisplay": "+55 (63) 98152-6117",
+    "socials": [
+      {
+        "name": "Instagram",
+        "handle": "@codertechlead",
+        "href": "https://www.instagram.com/codertechlead"
+      },
+      {
+        "name": "TikTok",
+        "handle": "@codertechlead",
+        "href": "https://www.tiktok.com/@codertechlead"
+      },
+      {
+        "name": "YouTube",
+        "handle": "@codertechlead",
+        "href": "https://www.youtube.com/@codertechlead"
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "role": "Technical Lead",
+      "company": "DGT — Tecnologias e Soluções",
+      "period": {
+        "pt": "abr. 2026 — set. 2026",
+        "en": "Apr 2026 — Sep 2026",
+        "es": "abr. 2026 — sep. 2026"
+      },
+      "place": {
+        "pt": "Estância Velha, RS · Remoto",
+        "en": "Estância Velha, Brazil · Remote",
+        "es": "Estância Velha, Brasil · Remoto"
+      },
+      "summary": {
+        "pt": "Liderança técnica de produtos críticos, mentoria de times e definição de arquiteturas distribuídas. Atuação com .NET, Go, Node.js e TypeScript, integrações com RabbitMQ, Redis e MySQL, CI/CD e observabilidade.",
+        "en": "Technical leadership for business-critical products, team mentoring and distributed architecture design. Hands-on with .NET, Go, Node.js and TypeScript, RabbitMQ, Redis and MySQL integrations, CI/CD and observability.",
+        "es": "Liderazgo técnico de productos críticos, mentoría de equipos y definición de arquitecturas distribuidas. Trabajo con .NET, Go, Node.js y TypeScript, integraciones con RabbitMQ, Redis y MySQL, CI/CD y observabilidad."
+      },
+      "cases": [
+        "dgt-rag-mcp"
+      ]
+    },
+    {
+      "role": "Senior Full Stack Developer",
+      "company": "Amaris Consulting",
+      "period": {
+        "pt": "fev. 2025 — abr. 2026",
+        "en": "Feb 2025 — Apr 2026",
+        "es": "feb. 2025 — abr. 2026"
+      },
+      "place": {
+        "pt": "Lisboa, Portugal · Remoto",
+        "en": "Lisbon, Portugal · Remote",
+        "es": "Lisboa, Portugal · Remoto"
+      },
+      "summary": {
+        "pt": "Desenvolvimento de microsserviços, APIs e plataformas B2B/B2C em ambientes cloud-native. Arquiteturas assíncronas com Kafka, Pub/Sub e RabbitMQ, frontends React/Next.js e processamento de dados em escala.",
+        "en": "Built microservices, APIs and B2B/B2C platforms in cloud-native environments. Asynchronous architectures with Kafka, Pub/Sub and RabbitMQ, React/Next.js frontends and data processing at scale.",
+        "es": "Desarrollo de microservicios, APIs y plataformas B2B/B2C en entornos cloud-native. Arquitecturas asíncronas con Kafka, Pub/Sub y RabbitMQ, frontends React/Next.js y procesamiento de datos a escala."
+      }
+    },
+    {
+      "role": "Full-stack Developer / Engineer",
+      "company": "Microsoft",
+      "period": {
+        "pt": "mar. 2023 — fev. 2025",
+        "en": "Mar 2023 — Feb 2025",
+        "es": "mar. 2023 — feb. 2025"
+      },
+      "place": {
+        "pt": "Estados Unidos · Remoto",
+        "en": "United States · Remote",
+        "es": "Estados Unidos · Remoto"
+      },
+      "summary": {
+        "pt": "Construção de sistemas financeiros e de dados em ambientes regulados, com C#, .NET Core, Node.js, Python, Angular e React. APIs de alta performance, pipelines de dados, cloud AWS e aplicações de IA e Machine Learning.",
+        "en": "Built financial and data systems in regulated environments with C#, .NET Core, Node.js, Python, Angular and React. High-performance APIs, data pipelines, AWS cloud, and AI and machine learning applications.",
+        "es": "Construcción de sistemas financieros y de datos en entornos regulados, con C#, .NET Core, Node.js, Python, Angular y React. APIs de alto rendimiento, pipelines de datos, cloud AWS y aplicaciones de IA y Machine Learning."
+      }
+    },
+    {
+      "role": "Site Reliability Engineer",
+      "company": "Magalu",
+      "period": {
+        "pt": "Período anterior",
+        "en": "Earlier",
+        "es": "Periodo anterior"
+      },
+      "place": {
+        "pt": "Brasil",
+        "en": "Brazil",
+        "es": "Brasil"
+      },
+      "summary": {
+        "pt": "Experiência em SRE, com foco em confiabilidade e operação de sistemas.",
+        "en": "SRE experience focused on system reliability and operations.",
+        "es": "Experiencia en SRE, con foco en la fiabilidad y la operación de sistemas."
+      },
+      "cases": [
+        "magalu-sre"
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "slug": "dgt-rag-mcp",
+      "title": "RAG + MCP · Vehicle plate data",
+      "org": "DGT — Tecnologias e Soluções",
+      "summary": {
+        "pt": "Linha de trabalho em desenvolvimento: uma aplicação que combina RAG e MCP para consultar informações relacionadas a placas de veículos.",
+        "en": "Work in progress: an application combining RAG and MCP to answer questions about vehicle plate-related information.",
+        "es": "Línea de trabajo en desarrollo: una aplicación que combina RAG y MCP para consultar información relacionada con matrículas de vehículos."
+      }
+    },
+    {
+      "slug": "magalu-sre",
+      "title": "Site Reliability Engineering",
+      "org": "Magalu",
+      "summary": {
+        "pt": "Experiência em SRE com foco em confiabilidade e operação de sistemas.",
+        "en": "SRE experience focused on system reliability and operations.",
+        "es": "Experiencia en SRE con foco en la fiabilidad y la operación de sistemas."
+      }
+    },
+    {
+      "slug": "ecommerce-microservices",
+      "title": "Microservices e-commerce",
+      "summary": {
+        "pt": "Plataforma de e-commerce baseada em microsserviços, com integração orientada a eventos.",
+        "en": "Microservices-based e-commerce platform with event-driven integration.",
+        "es": "Plataforma de e-commerce basada en microservicios, con integración orientada a eventos."
+      }
+    },
+    {
+      "slug": "almina-data-pipeline",
+      "title": "ALMINA Data Pipeline",
+      "summary": {
+        "pt": "Engenharia de pipeline de dados: ingestão, processamento e entrega de dados para consumo.",
+        "en": "Data pipeline engineering: ingesting, processing and delivering data for consumption.",
+        "es": "Ingeniería de pipeline de datos: ingesta, procesamiento y entrega de datos para su consumo."
+      }
+    },
+    {
+      "slug": "ramontraining",
+      "title": "RamonTraining",
+      "summary": {
+        "pt": "Produto autoral de treinamento: autenticação, assinaturas, catálogo e histórico de exercícios, progressão e adaptação de planos.",
+        "en": "Own training product: authentication, subscriptions, exercise catalog and history, progression and plan adaptation.",
+        "es": "Producto propio de entrenamiento: autenticación, suscripciones, catálogo e historial de ejercicios, progresión y adaptación de planes."
+      }
+    }
+  ]
+}
