@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import { siteContent } from "@/lib/site/site-content";
 
 type L = Record<Lang, string>;
 
@@ -136,100 +137,5 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience: {
-  role: string;
-  company: string;
-  period: L;
-  place: L;
-  summary: L;
-  cases?: string[];
-}[] = [
-  {
-    role: "Full Stack Developer · Data Scientist",
-    company: "Pantheon · ExxonMobil",
-    period: { pt: "Atual", en: "Current", es: "Actual" },
-    place: {
-      pt: "Brasil → Houston, EUA · Remoto",
-      en: "Brazil → Houston, USA · Remote",
-      es: "Brasil → Houston, EE. UU. · Remoto",
-    },
-    summary: {
-      pt: "Apoio à operação de Houston trabalhando remotamente do Brasil. Contratado inicialmente como Data Scientist, hoje atua como Full Stack Developer. Participou de um hackathon interno de duas semanas.",
-      en: "Supporting the Houston operation while working remotely from Brazil. Initially hired as a Data Scientist, now working as a Full Stack Developer. Took part in a two-week internal hackathon.",
-      es: "Soporte a la operación de Houston trabajando en remoto desde Brasil. Contratado inicialmente como Data Scientist, hoy trabaja como Full Stack Developer. Participó en un hackathon interno de dos semanas.",
-    },
-    cases: ["exxonmobil-pantheon"],
-  },
-  {
-    role: "Technical Lead",
-    company: "DGT — Tecnologias e Soluções",
-    period: { pt: "abr. 2026 — set. 2026", en: "Apr 2026 — Sep 2026", es: "abr. 2026 — sep. 2026" },
-    place: {
-      pt: "Estância Velha, RS · Remoto",
-      en: "Estância Velha, Brazil · Remote",
-      es: "Estância Velha, Brasil · Remoto",
-    },
-    summary: {
-      pt: "Liderança técnica de produtos críticos, mentoria de times e definição de arquiteturas distribuídas. Atuação com .NET, Go, Node.js e TypeScript, integrações com RabbitMQ, Redis e MySQL, CI/CD e observabilidade.",
-      en: "Technical leadership for business-critical products, team mentoring and distributed architecture design. Hands-on with .NET, Go, Node.js and TypeScript, RabbitMQ, Redis and MySQL integrations, CI/CD and observability.",
-      es: "Liderazgo técnico de productos críticos, mentoría de equipos y definición de arquitecturas distribuidas. Trabajo con .NET, Go, Node.js y TypeScript, integraciones con RabbitMQ, Redis y MySQL, CI/CD y observabilidad.",
-    },
-    cases: ["dgt-rag-mcp"],
-  },
-  {
-    role: "Senior Full Stack Developer",
-    company: "Amaris Consulting",
-    period: { pt: "fev. 2025 — abr. 2026", en: "Feb 2025 — Apr 2026", es: "feb. 2025 — abr. 2026" },
-    place: {
-      pt: "Lisboa, Portugal · Remoto",
-      en: "Lisbon, Portugal · Remote",
-      es: "Lisboa, Portugal · Remoto",
-    },
-    summary: {
-      pt: "Desenvolvimento de microsserviços, APIs e plataformas B2B/B2C em ambientes cloud-native. Arquiteturas assíncronas com Kafka, Pub/Sub e RabbitMQ, frontends React/Next.js e processamento de dados em escala.",
-      en: "Built microservices, APIs and B2B/B2C platforms in cloud-native environments. Asynchronous architectures with Kafka, Pub/Sub and RabbitMQ, React/Next.js frontends and data processing at scale.",
-      es: "Desarrollo de microservicios, APIs y plataformas B2B/B2C en entornos cloud-native. Arquitecturas asíncronas con Kafka, Pub/Sub y RabbitMQ, frontends React/Next.js y procesamiento de datos a escala.",
-    },
-  },
-  {
-    role: "Full-stack Developer / Engineer",
-    company: "Microsoft",
-    period: { pt: "mar. 2023 — fev. 2025", en: "Mar 2023 — Feb 2025", es: "mar. 2023 — feb. 2025" },
-    place: {
-      pt: "Estados Unidos · Remoto",
-      en: "United States · Remote",
-      es: "Estados Unidos · Remoto",
-    },
-    summary: {
-      pt: "Construção de sistemas financeiros e de dados em ambientes regulados, com C#, .NET Core, Node.js, Python, Angular e React. APIs de alta performance, pipelines de dados, cloud AWS e aplicações de IA e Machine Learning.",
-      en: "Built financial and data systems in regulated environments with C#, .NET Core, Node.js, Python, Angular and React. High-performance APIs, data pipelines, AWS cloud, and AI and machine learning applications.",
-      es: "Construcción de sistemas financieros y de datos en entornos regulados, con C#, .NET Core, Node.js, Python, Angular y React. APIs de alto rendimiento, pipelines de datos, cloud AWS y aplicaciones de IA y Machine Learning.",
-    },
-  },
-  {
-    role: "Site Reliability Engineer",
-    company: "Magalu",
-    period: { pt: "Período anterior", en: "Earlier", es: "Periodo anterior" },
-    place: { pt: "Brasil", en: "Brazil", es: "Brasil" },
-    summary: {
-      pt: "Experiência em SRE, com foco em confiabilidade e operação de sistemas.",
-      en: "SRE experience focused on system reliability and operations.",
-      es: "Experiencia en SRE, con foco en la fiabilidad y la operación de sistemas.",
-    },
-    cases: ["magalu-sre"],
-  },
-];
-
-export const stack = [
-  "Go",
-  ".NET / C#",
-  "Python",
-  "Node.js",
-  "TypeScript",
-  "React",
-  "Snowflake",
-  "Clean Architecture",
-  "CQRS",
-  "ETL",
-  "AI",
-];
+export const experience = siteContent.experiences;
+export const stack = siteContent.stack;

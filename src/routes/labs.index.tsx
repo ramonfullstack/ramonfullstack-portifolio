@@ -6,7 +6,7 @@ import { messages } from "@/lib/i18n/messages";
 import { langOf, seo } from "@/lib/i18n/seo";
 import { useT } from "@/lib/i18n/use-lang";
 import { getLabs } from "@/lib/labs/localized";
-import { GITHUB_URL } from "@/lib/site/contact";
+import { GITHUB_URL, githubHandle } from "@/lib/site/contact";
 
 export const Route = createFileRoute("/labs/")({
   head: ({ match }) => {
@@ -105,7 +105,7 @@ function LabsPage() {
             <ArchitectureDiagram steps={t.labs.flowSteps} />
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
               <a href={GITHUB_URL} {...external} className="underline decoration-border underline-offset-[6px] transition hover:decoration-primary">
-                GitHub @ramonfullstack
+                GitHub {githubHandle()}
               </a>
               <span className="text-muted-foreground">{t.labs.reposPending}</span>
             </div>
