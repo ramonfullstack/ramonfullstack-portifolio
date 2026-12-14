@@ -5,6 +5,20 @@ import { copy } from "@/lib/site/copy";
 import { experience } from "@/lib/site/content";
 
 describe("portfolio cases", () => {
+  it("documents ReleaseCost AI with its verified deployment limits", () => {
+    const releaseCost = cases.find((c) => c.slug === "releasecost-ai");
+
+    expect(releaseCost).toMatchObject({
+      status: "building",
+      live: "https://releasecostai.vercel.app",
+      repo: "https://github.com/ramonfullstack/releasecostai",
+    });
+    expect(releaseCost?.summary.pt).toContain("API");
+    expect(releaseCost?.caveat?.pt).toContain("503");
+    expect(releaseCost?.summary.en.length).toBeGreaterThan(10);
+    expect(releaseCost?.summary.es.length).toBeGreaterThan(10);
+  });
+
   it("has unique slugs and every summary in PT, EN and ES", () => {
     expect(new Set(cases.map((c) => c.slug)).size).toBe(cases.length);
     for (const c of cases) for (const l of LANGS) expect(c.summary[l].length).toBeGreaterThan(10);

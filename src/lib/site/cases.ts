@@ -246,6 +246,57 @@ export const cases: Case[] = [
 
   // ——— Built products ———
   {
+    slug: "releasecost-ai",
+    title: "ReleaseCost AI",
+    group: "products",
+    status: "building",
+    domains: ["ai", "data", "saas", "architecture", "reliability"],
+    stack: [
+      "Next.js 15",
+      "FastAPI",
+      "Python worker",
+      "PostgreSQL",
+      "pgvector",
+      "Supabase",
+      "Vercel",
+    ],
+    live: "https://releasecostai.vercel.app",
+    repo: `${GH}/releasecostai`,
+    featured: true,
+    summary: {
+      pt: "Plataforma multi-tenant para investigar custos de cloud com trilha de evidências, governança e fluxos de aprovação. O frontend está publicado na Vercel; API e autenticação de produção ainda estão em implantação.",
+      en: "Multi-tenant platform for investigating cloud costs with evidence trails, governance and approval workflows. The frontend is deployed on Vercel; the production API and authentication are still being brought online.",
+      es: "Plataforma multi-tenant para investigar costes cloud con evidencias, gobernanza y flujos de aprobación. El frontend está publicado en Vercel; la API y la autenticación de producción siguen en implementación.",
+    },
+    context: {
+      pt: "Projeto autoral para conectar ingestão de custos, análise assistida, auditoria e decisões operacionais em um único fluxo multi-tenant.",
+      en: "Original project connecting cost ingestion, assisted analysis, audit trails and operational decisions in one multi-tenant workflow.",
+      es: "Proyecto propio que conecta ingesta de costes, análisis asistido, auditoría y decisiones operativas en un flujo multi-tenant.",
+    },
+    challenge: {
+      pt: "Projetar uma base SaaS que preserve isolamento entre organizações enquanto reúne custos, investigações, conhecimento e aprovações, sem apresentar integrações simuladas como produção.",
+      en: "Designing a SaaS foundation that isolates organizations while bringing together costs, investigations, knowledge and approvals without presenting simulated integrations as production.",
+      es: "Diseñar una base SaaS que aísle organizaciones y reúna costes, investigaciones, conocimiento y aprobaciones sin presentar integraciones simuladas como producción.",
+    },
+    approach: {
+      pt: "Monorepo pnpm + uv com Next.js, API FastAPI e worker Python; PostgreSQL com pgvector, migrations versionadas e políticas RLS forçadas para dados de tenant. A interface web está implantada na Vercel e o projeto Supabase de validação recebeu as migrations.",
+      en: "A pnpm + uv monorepo with Next.js, a FastAPI service and a Python worker; PostgreSQL with pgvector, versioned migrations and forced RLS policies for tenant data. The web interface is deployed on Vercel and the Supabase validation project has the migrations applied.",
+      es: "Monorepo pnpm + uv con Next.js, API FastAPI y worker Python; PostgreSQL con pgvector, migraciones versionadas y políticas RLS forzadas para datos de tenant. La interfaz web está desplegada en Vercel y el proyecto Supabase de validación tiene las migraciones aplicadas.",
+    },
+    flow: [
+      "Web / BFF",
+      "FastAPI",
+      "PostgreSQL + RLS",
+      "Outbox",
+      "Python worker",
+    ],
+    caveat: {
+      pt: "Estado verificado em 14/12/2026: a Vercel serve / e /dashboard com HTTP 200. A API ainda não está implantada, o proxy web retorna 503 sem API_BASE_URL e o login OIDC não foi configurado/validado. Ingestão AWS real, provider LLM real e execução do worker em runtime gerenciado permanecem pendentes; os caminhos atuais de ingestão e LLM usam fixture/MockProvider.",
+      en: "Verified on 2026-12-14: Vercel serves / and /dashboard with HTTP 200. The API is not deployed yet, the web proxy returns 503 without API_BASE_URL, and OIDC login has not been configured or verified. Real AWS ingestion, a real LLM provider and a managed worker runtime remain pending; current ingestion and LLM paths use a fixture/MockProvider.",
+      es: "Verificado el 14/12/2026: Vercel sirve / y /dashboard con HTTP 200. La API aún no está desplegada, el proxy web devuelve 503 sin API_BASE_URL y el inicio OIDC no está configurado ni validado. La ingesta real de AWS, un proveedor LLM real y un runtime gestionado para el worker siguen pendientes; los caminos actuales usan fixture/MockProvider.",
+    },
+  },
+  {
     slug: "go-resilient-gateway",
     title: "Go Resilient Gateway",
     group: "products",
