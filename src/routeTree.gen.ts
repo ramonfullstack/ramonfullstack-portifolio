@@ -10,15 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as InterviewLabRouteImport } from './routes/interview-lab'
 import { Route as LabsIndexRouteImport } from './routes/labs.index'
 import { Route as LabsSlugRouteImport } from './routes/labs.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as ApiAdminContentRouteImport } from './routes/api/admin/content'
+import { Route as ApiAdminLoginRouteImport } from './routes/api/admin/login'
+import { Route as ApiAdminLogoutRouteImport } from './routes/api/admin/logout'
+import { Route as ApiAdminSessionRouteImport } from './routes/api/admin/session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InterviewLabRoute = InterviewLabRouteImport.update({
@@ -46,55 +56,121 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminContentRoute = ApiAdminContentRouteImport.update({
+  id: '/api/admin/content',
+  path: '/api/admin/content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLoginRoute = ApiAdminLoginRouteImport.update({
+  id: '/api/admin/login',
+  path: '/api/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
+  id: '/api/admin/logout',
+  path: '/api/admin/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSessionRoute = ApiAdminSessionRouteImport.update({
+  id: '/api/admin/session',
+  path: '/api/admin/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/interview-lab': typeof InterviewLabRoute
   '/labs/$slug': typeof LabsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/labs/': typeof LabsIndexRoute
   '/work/': typeof WorkIndexRoute
+  '/api/admin/content': typeof ApiAdminContentRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/session': typeof ApiAdminSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/interview-lab': typeof InterviewLabRoute
   '/labs/$slug': typeof LabsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/labs': typeof LabsIndexRoute
   '/work': typeof WorkIndexRoute
+  '/api/admin/content': typeof ApiAdminContentRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/session': typeof ApiAdminSessionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/interview-lab': typeof InterviewLabRoute
   '/labs/$slug': typeof LabsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/labs/': typeof LabsIndexRoute
   '/work/': typeof WorkIndexRoute
+  '/api/admin/content': typeof ApiAdminContentRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/session': typeof ApiAdminSessionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/interview-lab' | '/labs/$slug' | '/work/$slug' | '/labs/' | '/work/'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/interview-lab' | '/labs/$slug' | '/work/$slug' | '/labs' | '/work'
-  id:
-    | '__root__'
     | '/'
+    | '/admin'
     | '/interview-lab'
     | '/labs/$slug'
     | '/work/$slug'
     | '/labs/'
     | '/work/'
+    | '/api/admin/content'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/session'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/admin'
+    | '/interview-lab'
+    | '/labs/$slug'
+    | '/work/$slug'
+    | '/labs'
+    | '/work'
+    | '/api/admin/content'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/session'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/interview-lab'
+    | '/labs/$slug'
+    | '/work/$slug'
+    | '/labs/'
+    | '/work/'
+    | '/api/admin/content'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/session'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   InterviewLabRoute: typeof InterviewLabRoute
   LabsSlugRoute: typeof LabsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   LabsIndexRoute: typeof LabsIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
+  ApiAdminContentRoute: typeof ApiAdminContentRoute
+  ApiAdminLoginRoute: typeof ApiAdminLoginRoute
+  ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
+  ApiAdminSessionRoute: typeof ApiAdminSessionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/interview-lab': {
@@ -141,16 +224,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/content': {
+      id: '/api/admin/content'
+      path: '/api/admin/content'
+      fullPath: '/api/admin/content'
+      preLoaderRoute: typeof ApiAdminContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/login': {
+      id: '/api/admin/login'
+      path: '/api/admin/login'
+      fullPath: '/api/admin/login'
+      preLoaderRoute: typeof ApiAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/logout': {
+      id: '/api/admin/logout'
+      path: '/api/admin/logout'
+      fullPath: '/api/admin/logout'
+      preLoaderRoute: typeof ApiAdminLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/session': {
+      id: '/api/admin/session'
+      path: '/api/admin/session'
+      fullPath: '/api/admin/session'
+      preLoaderRoute: typeof ApiAdminSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   InterviewLabRoute: InterviewLabRoute,
   LabsSlugRoute: LabsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   LabsIndexRoute: LabsIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
+  ApiAdminContentRoute: ApiAdminContentRoute,
+  ApiAdminLoginRoute: ApiAdminLoginRoute,
+  ApiAdminLogoutRoute: ApiAdminLogoutRoute,
+  ApiAdminSessionRoute: ApiAdminSessionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

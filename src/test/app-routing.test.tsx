@@ -20,8 +20,12 @@ describe("App routing", () => {
     "/work/dgt-rag-mcp",
     "/work/ramontraining",
     "/work/qa-production-lab",
+    "/admin",
   ])("matches a page for %s instead of falling back to not found", (path) => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const router = createRouter({
+      routeTree,
+      context: { queryClient: new QueryClient() },
+    });
 
     const matches = router.matchRoutes(path);
 

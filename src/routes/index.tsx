@@ -9,8 +9,8 @@ import { messages } from "@/lib/i18n/messages";
 import { langOf, seo } from "@/lib/i18n/seo";
 import { useT } from "@/lib/i18n/use-lang";
 import { getLabs } from "@/lib/labs/localized";
-import { cases, getCase } from "@/lib/site/cases";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_DISPLAY, socials, whatsappHref } from "@/lib/site/contact";
+import { cases, getCase, highlightedCases } from "@/lib/site/cases";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_DISPLAY, githubHandle, socials, whatsappHref } from "@/lib/site/contact";
 import { experience, stack } from "@/lib/site/content";
 import { copy } from "@/lib/site/copy";
 
@@ -29,8 +29,7 @@ function Index() {
   const { lang, t } = useT();
   const c = copy[lang];
   const labs = getLabs(lang);
-  const featured = cases.filter((x) => x.featured && x.group === "professional");
-  const product = cases.filter((x) => x.featured && x.group === "products");
+  const selected = highlightedCases();
 
   return (
     <div className="min-h-screen overflow-x-hidden">
@@ -105,8 +104,8 @@ function Index() {
             <SectionHead n="03" label={c.timeline.label} title={c.timeline.title} lead={c.timeline.lead} />
             <ol className="relative mt-16 md:ml-[33.333%]">
               <span aria-hidden className="absolute bottom-0 left-[5px] top-2 w-px bg-border" />
-              {experience.map((item) => (
-                <li key={item.company} className="relative grid gap-3 pb-14 pl-10 last:pb-0">
+              {experience.map((item, index) => (
+                <li key={`${item.company}-${item.role}-${index}`} className="relative grid gap-3 pb-14 pl-10 last:pb-0">
                   <span aria-hidden className="absolute left-0 top-2 h-[11px] w-[11px] rounded-full border border-primary bg-background" />
                   <p className="font-mono text-xs text-muted-foreground">{item.period[lang]} · {item.place[lang]}</p>
                   <h3 className="font-display text-2xl font-bold sm:text-3xl">{item.company}</h3>
@@ -133,7 +132,7 @@ function Index() {
               <Link to="/work" className={`${textLink} mt-8 text-sm`}>{c.selected.all} ({cases.length}) <ArrowUpRight className="h-4 w-4" /></Link>
             </SectionHead>
             <ol className="mt-16 border-t border-border">
-              {[...featured, ...product].map((x, i) => <CaseRow key={x.slug} c={x} lang={lang} index={i} />)}
+              {selected.map((x, i) => <CaseRow key={x.slug} c={x} lang={lang} index={i} />)}
             </ol>
             <QaLabRow lang={lang} />
           </div>
@@ -220,7 +219,7 @@ function Index() {
                 <ul className="mt-3 space-y-3">
                   <li>
                     <a href={GITHUB_URL} {...external} className="flex items-baseline justify-between gap-4 border-b border-border pb-3 transition hover:text-primary">
-                      GitHub <span className="font-mono text-xs text-muted-foreground">@ramonfullstack</span>
+                      GitHub <span className="font-mono text-xs text-muted-foreground">{githubHandle()}</span>
                     </a>
                   </li>
                   {socials.map((s) => (
