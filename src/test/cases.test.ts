@@ -19,6 +19,20 @@ describe("portfolio cases", () => {
     expect(releaseCost?.summary.es.length).toBeGreaterThan(10);
   });
 
+  it("lists SENTINEL AI with its deployment and authentication limits", () => {
+    const sentinel = cases.find((c) => c.slug === "sentinel-ai-platform");
+
+    expect(sentinel).toMatchObject({
+      status: "building",
+      live: "https://sentinel-ai-platform-ramonfullstacks-projects.vercel.app",
+      repo: "https://github.com/ramonfullstack/sentinel-ai-platform",
+      featured: true,
+    });
+    expect(sentinel?.caveat?.pt).toContain("Vercel SSO");
+    expect(sentinel?.summary.en.length).toBeGreaterThan(10);
+    expect(sentinel?.summary.es.length).toBeGreaterThan(10);
+  });
+
   it("has unique slugs and every summary in PT, EN and ES", () => {
     expect(new Set(cases.map((c) => c.slug)).size).toBe(cases.length);
     for (const c of cases) for (const l of LANGS) expect(c.summary[l].length).toBeGreaterThan(10);

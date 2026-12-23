@@ -346,6 +346,37 @@ export const cases: Case[] = [
     },
   },
   {
+    slug: "sentinel-ai-platform",
+    title: "SENTINEL AI",
+    group: "products",
+    status: "building",
+    domains: ["ai", "reliability", "architecture"],
+    stack: ["React", "TypeScript", "FastAPI", "Python", "LangGraph", "Vercel"],
+    live: "https://sentinel-ai-platform-ramonfullstacks-projects.vercel.app",
+    repo: `${GH}/sentinel-ai-platform`,
+    featured: true,
+    summary: {
+      pt: "Plataforma de inteligência operacional para incidentes: dashboard e API para correlacionar sinais, investigar causas-raiz e propor remediações com aprovação humana.",
+      en: "Operational intelligence for incidents: a dashboard and API to correlate signals, investigate root causes and propose remediations with human approval.",
+      es: "Inteligencia operativa para incidentes: dashboard y API para correlacionar señales, investigar causas raíz y proponer remediaciones con aprobación humana.",
+    },
+    context: {
+      pt: "Projeto autoral com interface React/Vite, API FastAPI e workflow multiagente LangGraph, implantados na Vercel.",
+      en: "Original project with a React/Vite interface, FastAPI API and LangGraph multi-agent workflow, deployed on Vercel.",
+      es: "Proyecto propio con interfaz React/Vite, API FastAPI y workflow multiagente LangGraph, desplegados en Vercel.",
+    },
+    approach: {
+      pt: "Agentes analisam incidentes e evidências, geram hipóteses e planos de remediação; qualquer ação continua sujeita a aprovação humana.",
+      en: "Agents analyze incidents and evidence, produce hypotheses and remediation plans; any action remains subject to human approval.",
+      es: "Los agentes analizan incidentes y evidencias, generan hipótesis y planes de remediación; cualquier acción sigue sujeta a aprobación humana.",
+    },
+    caveat: {
+      pt: "A implantação atual usa incidentes de demonstração e armazenamento em memória. O login Google está pronto para configuração, mas o Client ID ainda precisa ser cadastrado; até lá, o acesso permanece protegido pelo Vercel SSO.",
+      en: "The current deployment uses demo incidents and in-memory storage. Google sign-in is ready for configuration, but the Client ID still needs to be registered; access remains behind Vercel SSO until then.",
+      es: "El despliegue actual usa incidentes de demostración y almacenamiento en memoria. El inicio de sesión con Google está listo para configurarse, pero aún falta registrar el Client ID; hasta entonces, el acceso sigue protegido por Vercel SSO.",
+    },
+  },
+  {
     slug: "ramontraining",
     title: "RamonTraining",
     group: "products",
