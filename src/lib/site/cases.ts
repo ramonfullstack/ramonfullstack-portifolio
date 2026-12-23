@@ -371,9 +371,9 @@ export const cases: Case[] = [
       es: "Los agentes analizan incidentes y evidencias, generan hipótesis y planes de remediación; cualquier acción sigue sujeta a aprobación humana.",
     },
     caveat: {
-      pt: "A implantação atual usa incidentes de demonstração e armazenamento em memória. O login Google está pronto para configuração, mas o Client ID ainda precisa ser cadastrado; até lá, o acesso permanece protegido pelo Vercel SSO.",
-      en: "The current deployment uses demo incidents and in-memory storage. Google sign-in is ready for configuration, but the Client ID still needs to be registered; access remains behind Vercel SSO until then.",
-      es: "El despliegue actual usa incidentes de demostración y almacenamiento en memoria. El inicio de sesión con Google está listo para configurarse, pero aún falta registrar el Client ID; hasta entonces, el acceso sigue protegido por Vercel SSO.",
+      pt: "A implantação atual usa incidentes de demonstração e armazenamento em memória. O Client ID Google já está configurado na Vercel; ainda falta autorizar a origem do site e adicionar usuários de teste no Google Cloud. Até validar o fluxo, o acesso permanece protegido pelo Vercel SSO.",
+      en: "The current deployment uses demo incidents and in-memory storage. The Google Client ID is configured in Vercel; the site origin and test users still need to be authorized in Google Cloud. Access remains behind Vercel SSO until the flow is verified.",
+      es: "El despliegue actual usa incidentes de demostración y almacenamiento en memoria. El Client ID de Google ya está configurado en Vercel; aún falta autorizar el origen del sitio y añadir usuarios de prueba en Google Cloud. El acceso sigue protegido por Vercel SSO hasta validar el flujo.",
     },
   },
   {
